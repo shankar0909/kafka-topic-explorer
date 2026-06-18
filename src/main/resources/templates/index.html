@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Kafka Message Explorer</title>
+    <link rel="stylesheet" th:href="@{/kafka-topic-browser/css/app.css}">
+</head>
+<body>
+<main class="page">
+    <section class="card hero-card">
+        <h1>Kafka Message Explorer</h1>
+        <p class="subtitle">Browse existing Kafka records, capture new events, or publish a test message.</p>
+    </section>
+
+    <section class="card">
+        <div class="tabs">
+            <button id="browseTab" type="button" class="tab active">Browse Messages</button>
+            <button id="publishTab" type="button" class="tab">Publish Message</button>
+        </div>
+
+        <section id="browsePanel">
+            <form id="browserForm" class="form">
+                <label>
+                    Topic
+                    <input id="topic" name="topic" type="text" placeholder="topic name" autocomplete="off" required>
+                </label>
+
+                <label>
+                    Mode
+                    <select id="mode" name="mode">
+                        <option value="FETCH_EXISTING">Fetch Existing Messages</option>
+                        <option value="LIVE_CAPTURE">Live Capture</option>
+                    </select>
+                </label>
+
+                <label>
+                    Max Messages
+                    <input id="maxMessages" name="maxMessages" type="number" min="1" max="5000" value="100" required>
+                </label>
+
+                <div class="mode-help" id="modeHelp">
+                    Fetches existing records from the topic up to the configured limit.
+                </div>
+
+                <div class="actions">
+                    <button id="fetchButton" type="button">Fetch Messages</button>
+                    <button id="startButton" type="button" class="hidden">Start Capture</button>
+                    <button id="stopButton" type="button" class="secondary hidden">Stop Capture</button>
+                    <button id="clearButton" type="button" class="secondary">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="publishPanel" class="hidden">
+            <form id="publishForm" class="publish-form">
+                <label>
+                    Topic
+                    <input id="publishTopic" type="text" placeholder="topic name" autocomplete="off" required>
+                </label>
+
+                <label>
+                    Key <span class="optional">optional</span>
+                    <input id="publishKey" type="text" placeholder="message key" autocomplete="off">
+                </label>
+
+                <label class="payload-label">
+                    JSON Payload
+                    <textarea id="publishPayload" rows="12" placeholder='{ "eventType": "TEST" }'></textarea>
+                </label>
+
+                <div class="actions">
+                    <button id="validatePayloadButton" type="button" class="secondary">Validate JSON</button>
+                    <button id="publishButton" type="button">Publish Message</button>
+                </div>
+            </form>
+        </section>
+
+        <div id="status" class="status">Ready.</div>
+    </section>
+
+    <section id="messagesPanel" class="card">
+        <div class="results-header">
+            <h2>Messages</h2>
+            <span id="countBadge" class="badge">0 messages</span>
+        </div>
+        <div id="results" class="results empty">No messages loaded.</div>
+    </section>
+</main>
+<script th:src="@{/kafka-topic-browser/js/app.js}"></script>
+</body>
+</html>

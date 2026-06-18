@@ -1,0 +1,16 @@
+spring:
+  kafka:
+    bootstrap-servers: REPLACE_WITH_INTG_BOOTSTRAP:9092
+    consumer:
+      group-id: kafka-message-explorer-intg
+      auto-offset-reset: earliest
+    properties:
+      schema.registry.url: REPLACE_WITH_INTG_SCHEMA_REGISTRY_URL
+      # basic.auth.credentials.source: USER_INFO
+      # basic.auth.user.info: ${SCHEMA_REGISTRY_API_KEY}:${SCHEMA_REGISTRY_API_SECRET}
+      # security.protocol: SSL
+      # ssl.truststore.location: /app/certs/truststore.jks
+      # ssl.truststore.password: ${KAFKA_TRUSTSTORE_PASSWORD}
+      # ssl.keystore.location: /app/certs/keystore.jks
+      # ssl.keystore.password: ${KAFKA_KEYSTORE_PASSWORD}
+      # ssl.key.password: ${KAFKA_KEY_PASSWORD}
